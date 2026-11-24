@@ -25,8 +25,7 @@ internal class ExamsUseCase @Inject constructor(
 
     private suspend fun updateStateFlow() {
         analytics.onLog("Exams - updateStateFlow")
-        val email = FirebaseAuthenticator.getFirebaseUser()?.email.orEmpty()
-        stateFlow.value = examsDataSource.loadExams(email)
+        stateFlow.value = examsDataSource.loadExams(userEmail())
     }
 
     fun clearStateFlow() {
@@ -39,8 +38,7 @@ internal class ExamsUseCase @Inject constructor(
     }
 
     suspend fun insertExam(exam: ExamDTO) {
-        val email = FirebaseAuthenticator.getFirebaseUser()?.email.orEmpty()
-        examsDataSource.insertExam(exam.copy(owner = email))
+        examsDataSource.insertExam(exam.copy(owner = userEmail()))
         updateStateFlow()
     }
 

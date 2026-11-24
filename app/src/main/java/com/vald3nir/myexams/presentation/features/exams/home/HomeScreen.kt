@@ -42,30 +42,16 @@ internal fun HomeScreen(
     val homeData by viewModel.screenDataFlow.collectAsStateWithLifecycle()
 
     when (uiState) {
-        is BaseUiState.LoadingState -> {
-            ToolkitLoadingFullscreen()
-            return
-        }
-
-        is BaseUiState.EmptyState -> {
-            EmptyState(onClickCreateExam = onClickCreateExam)
-            return
-        }
-
-        is BaseUiState.OffLineState -> {
-            OfflineState()
-            return
-        }
-
-        else -> {
-            ScreenContent(
-                searchQuery = searchQuery,
-                items = homeData?.items.orEmpty(),
-                onClickCreateExam = onClickCreateExam,
-                filterLists = viewModel::onSearchQueryChanged,
-                onClickOpenExam = onClickOpenExam
-            )
-        }
+        is BaseUiState.LoadingState -> ToolkitLoadingFullscreen()
+        is BaseUiState.EmptyState -> EmptyState(onClickCreateExam = onClickCreateExam)
+        is BaseUiState.OffLineState -> OfflineState()
+        else -> ScreenContent(
+            searchQuery = searchQuery,
+            items = homeData?.items.orEmpty(),
+            onClickCreateExam = onClickCreateExam,
+            filterLists = viewModel::onSearchQueryChanged,
+            onClickOpenExam = onClickOpenExam
+        )
     }
 }
 

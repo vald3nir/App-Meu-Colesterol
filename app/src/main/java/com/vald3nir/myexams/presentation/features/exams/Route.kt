@@ -56,7 +56,7 @@ private fun NavController.navigateToCreateExam() {
 // Graph Routes
 // ------------------------------------------------------------------------------------------------------------
 @Composable
-internal fun ExamsRouter(modifier: Modifier = Modifier, navController: NavHostController) {
+internal fun AppNavigation(modifier: Modifier = Modifier, navController: NavHostController) {
     NavHost(navController = navController, startDestination = Route.HomeRoute, modifier = modifier) {
         composable<Route.HomeRoute> {
             HomeScreen(

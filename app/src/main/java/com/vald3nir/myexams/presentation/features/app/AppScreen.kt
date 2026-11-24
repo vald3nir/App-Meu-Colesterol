@@ -17,8 +17,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.rememberNavController
 import com.vald3nir.myexams.R
-import com.vald3nir.myexams.presentation.features.exams.ExamsRouter
 import com.vald3nir.myexams.presentation.features.evolution.EvolutionHistoryScreen
+import com.vald3nir.myexams.presentation.features.exams.AppNavigation
 import com.vald3nir.myexams.presentation.features.profile.home.HomeProfileScreen
 import com.vald3nir.toolkit.designsystem.components.containers.ToolkitBackground
 import com.vald3nir.toolkit.designsystem.components.containers.ToolkitGradientBackground
@@ -105,7 +105,7 @@ private fun AppNavigation(
         },
     ) {
         when (selectedTab) {
-            AppTab.Home -> ExamsRouter(navController = navController)
+            AppTab.Home -> AppNavigation(navController = navController)
             AppTab.Evolution -> EvolutionHistoryScreen()
             AppTab.Profile -> HomeProfileScreen()
         }
