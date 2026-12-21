@@ -1,4 +1,3 @@
-import com.google.firebase.appdistribution.gradle.AppDistributionExtension
 import com.google.firebase.crashlytics.buildtools.gradle.CrashlyticsExtension
 import com.toolkit.plugs.AppEnvironmentParameters
 import com.toolkit.plugs.setupSigningConfigs
@@ -14,10 +13,10 @@ plugins {
     alias(libs.plugins.firebase.crashlytics)
     alias(libs.plugins.google.firebase.appdistribution)
 }
-val parameters = AppEnvironmentParameters.from(envFilePath = "/home/vald3nir/Documentos/GitHub/environments/app-my-exams/param.env")
 
 android {
     namespace = "com.vald3nir.myexams"
+    val parameters = AppEnvironmentParameters.from(envFilePath = "/home/vald3nir/Documentos/GitHub/environments/app-my-exams/param.env")
     defaultConfig {
         applicationId = namespace
         versionCode = 2
@@ -34,12 +33,6 @@ android {
         extensions.configure<CrashlyticsExtension> {
             mappingFileUploadEnabled = false
         }
-        if (name == "release") {
-            configure<AppDistributionExtension> {
-                serviceCredentialsFile = parameters.firebaseServiceCredentialsFilePath
-                groups = "grupo-de-teste"
-            }
-        }
     }
 }
 
@@ -52,18 +45,6 @@ dependencies {
     implementation(project(":toolkit:core"))
     implementation(project(":toolkit:libs:auth"))
     implementation(project(":toolkit:libs:camera"))
-
     // PDF Reader
     implementation("com.tom-roush:pdfbox-android:2.0.27.0")
-}
-
-tasks.withType<Test> {
-    useJUnitPlatform()
-}
-
-tasks.register("buildProdVersion") {
-    dependsOn("appDistributionUploadProdRelease")
-    doLast {
-        println("✓ Build prod release .aab gerado e enviado para Firebase App Distribution com sucesso!")
-    }
 }
